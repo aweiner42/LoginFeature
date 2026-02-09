@@ -1,9 +1,10 @@
 # LoginFeature
 
-LoginFeature is a **reusable SwiftUI login component** designed to be embedded into multiple iOS applications.  
-It encapsulates authentication UI, state handling, and backend integration behind a clean, composable interface.
+LoginFeature is a **reusable SwiftUI login feature module** designed to be embedded into multiple iOS applications.  
+It encapsulates authentication UI, state handling, and backend integration behind a clean, composable interface,  
+while exposing authentication results back to the host app via bindings or callbacks.
 
-This repository is intentionally structured to demonstrate **architecture-first development**, where boundaries,
+This repository is intentionally structured to demonstrate **architecture-first development**, where boundaries,  
 contracts, and responsibilities are defined before implementation details.
 
 ---
@@ -61,7 +62,8 @@ The LoginFeature presents a compact login control that:
 - Performs authentication through injected services
 - Emits session state back to the host application
 
-The feature owns the full login flow and exposes results via bindings or protocol-based callbacks.
+The feature owns the full login flow and exposes session changes back to the host application via an injected callback  
+(`onSessionChanged`) or a bound `AuthSession?` value.
 
 ---
 
@@ -92,12 +94,19 @@ LoginFeature/
 
 ## Status
 
-🚧 **In Progress**
+✅ **Green Build / Working Preview**
 
-The repository currently focuses on:
-- Defining contracts
-- Establishing boundaries
-- Preparing for incremental implementation
+The core LoginFeature is complete and compiles successfully as a reusable Swift Package.  
+Current capabilities include:
+
+- Working SwiftUI login UI with expandable panel
+- View model–driven state machine
+- Dependency-injected `AuthService` and `SessionStore`
+- Session restoration on launch
+- Session propagation back to the host app
+- Fully functional SwiftUI Preview using stub infrastructure
+
+Further enhancements (network-backed auth, persistence, analytics) can be layered on without changing the public API.
 
 ---
 
@@ -106,6 +115,20 @@ The repository currently focuses on:
 - As a standalone Swift Package
 - Imported into a host app via Swift Package Manager
 - Composed by the host application using dependency injection
+- As a reference implementation aligned with architecture diagrams modeled in Visual Paradigm
+
+---
+
+## Design Notes
+
+This feature was modeled using Visual Paradigm before implementation, including:  
+- Use cases  
+- Package boundaries  
+- Domain contracts (ports)  
+- UI composition and responsibilities  
+
+The resulting code intentionally mirrors those diagrams while adopting SwiftUI-idiomatic patterns  
+(e.g. bindings and closures instead of explicit sink interfaces).
 
 ---
 
