@@ -1,5 +1,30 @@
 # LoginFeature
 
+## Modernization Case Study
+
+This repository also serves as a **modernization reference example** for transforming a legacy, tightly coupled login flow into a reusable Swift Package feature.
+
+The approach demonstrates:
+- Boundary extraction from monolithic app code
+- SwiftUI UI modernization
+- Dependency injection through host-owned composition
+- Domain contracts with adapter-based implementations
+- Incremental migration with lower delivery risk
+
+Supporting diagrams are included in:
+
+```text
+CASE-Images/
+```
+
+Overview image:
+
+```text
+CASE-Images/Modernization Case Study – LoginFeature.jpg
+```
+
+---
+
 LoginFeature is a **reusable SwiftUI login feature module** designed to be embedded into multiple iOS applications.  
 It encapsulates authentication UI, state handling, and backend integration behind a clean, composable interface,  
 while exposing authentication results back to the host app via bindings or callbacks.
